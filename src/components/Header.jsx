@@ -43,8 +43,8 @@ export default function Header() {
             aria-label={t('theme_toggle')}
             title={t('theme_toggle')}
           >
-            <span aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span>
-            <span className="sr-only">{theme === 'dark' ? 'Theme clair' : 'Theme sombre'}</span>
+            <span aria-hidden="true">{theme === 'dark' ? 'Clair' : 'Sombre'}</span>
+            <span className="sr-only">{theme === 'dark' ? 'Thème clair' : 'Thème sombre'}</span>
           </button>
         </div>
       </div>

@@ -5,16 +5,16 @@ import { taskBlocks } from '../data/team.js';
 
 const competences = [
   {
-    title: 'Frontend semantique',
-    text: 'HTML5, CSS pur, responsive design, accessibilite, composants reutilisables.'
+    title: 'Frontend sémantique',
+    text: 'HTML5, CSS pur, responsive design, accessibilité, composants réutilisables.'
   },
   {
     title: 'Logique JavaScript',
-    text: 'Validation dynamique, fetch API, async/await, gestion claire des erreurs reseau.'
+    text: 'Validation dynamique, fetch API, async/await, gestion claire des erreurs réseau.'
   },
   {
     title: 'Architecture full stack',
-    text: 'React Router v6, Context API, serveur Express, persistance JSON et deploiement Railway.'
+    text: 'React Router v6, Context API, serveur Express, persistance JSON et déploiement Railway.'
   }
 ];
 
@@ -25,9 +25,9 @@ export default function Accueil() {
         <div className="container hero-grid">
           <div>
             <p className="eyebrow">Portfolio professionnel collectif</p>
-            <h1>Lyse Regine Noel</h1>
+            <h1>Lyse Régine Noel</h1>
             <p className="hero-tagline">
-              Une application SPA React qui presente les competences, les devoirs realises et
+              Une application SPA React qui présente les compétences, les devoirs réalisés et
               une passerelle de contact asynchrone servie par Express.
             </p>
             <div className="hero-cta">
@@ -35,14 +35,14 @@ export default function Accueil() {
                 Explorer les projets
               </Link>
               <Link className="btn" to="/equipe">
-                Voir l'equipe
+                Voir l'équipe
               </Link>
             </div>
           </div>
 
           <figure className="hero-photo">
-            <img src="/Lyse_Regine_Noel.png" alt="Portrait de Lyse Regine Noel" />
-            <figcaption>Developpement web, integration et logique full stack.</figcaption>
+            <img src="/Lyse_Regine_Noel.png" alt="Portrait de Lyse Régine Noel" />
+            <figcaption>Développement web, intégration et logique full stack.</figcaption>
           </figure>
         </div>
       </section>
@@ -53,10 +53,10 @@ export default function Accueil() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Objectifs techniques</p>
-            <h2>Une vitrine construite pour la soutenance</h2>
+            <h2>Une vitrine construite pour la présentation du projet LOG3500</h2>
             <p>
-              Le projet reunit les exigences du cours : composants React, routage client,
-              preferences globales, consommation d'une API GitHub et serveur Express.
+              Le projet réunit les exigences du cours : composants React, routage client,
+              préférences globales, consommation d'une API GitHub et serveur Express.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function Accueil() {
       <section className="page-section muted-section">
         <div className="container">
           <div className="section-head">
-            <p className="eyebrow">Repartition</p>
+            <p className="eyebrow">Répartition</p>
             <h2>Blocs de travail couverts</h2>
           </div>
 
@@ -98,7 +98,7 @@ export default function Accueil() {
         <div className="container split-section">
           <div>
             <p className="eyebrow">Devoirs inclus</p>
-            <h2>Des bases HTML/CSS jusqu'au SPA full stack</h2>
+            <h2>Des bases HTML/CSS jusqu'à la SPA full stack</h2>
           </div>
           <div className="timeline">
             {projects.map((project) => (

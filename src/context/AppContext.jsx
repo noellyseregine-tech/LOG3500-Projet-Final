@@ -5,10 +5,10 @@ const AppContext = createContext(null);
 const TRANSLATIONS = {
   fr: {
     nav_accueil: 'Accueil',
-    nav_equipe: 'Equipe',
+    nav_equipe: 'Équipe',
     nav_projets: 'Projets',
     nav_contact: 'Contact',
-    theme_toggle: 'Basculer le theme',
+    theme_toggle: 'Basculer le thème',
     lang_toggle: 'English'
   },
   en: {
@@ -17,7 +17,7 @@ const TRANSLATIONS = {
     nav_projets: 'Projects',
     nav_contact: 'Contact',
     theme_toggle: 'Toggle theme',
-    lang_toggle: 'Francais'
+    lang_toggle: 'Français'
   }
 };
 
@@ -50,6 +50,6 @@ export function AppProvider({ children }) {
 
 export function useApp() {
   const ctx = useContext(AppContext);
-  if (!ctx) throw new Error("useApp doit etre utilise a l'interieur de <AppProvider>");
+  if (!ctx) throw new Error("useApp doit être utilisé à l'intérieur de <AppProvider>");
   return ctx;
 }

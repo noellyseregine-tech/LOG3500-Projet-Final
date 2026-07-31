@@ -11,7 +11,7 @@ export default function ProjetDetail() {
       <section className="container page-section">
         <p className="eyebrow">Projet</p>
         <h1>Projet introuvable</h1>
-        <p>Le projet demande n'existe pas dans la galerie.</p>
+        <p>Le projet demandé n'existe pas dans la galerie.</p>
         <Link className="btn" to="/projets">
           Retour aux projets
         </Link>
@@ -26,16 +26,23 @@ export default function ProjetDetail() {
           <p className="eyebrow">{project.period}</p>
           <h1>{project.title}</h1>
           <p className="hero-tagline">{project.description}</p>
-          <Link className="btn" to="/projets">
-            Retour aux projets
-          </Link>
+          <div className="hero-cta">
+            <Link className="btn" to="/projets">
+              Retour aux projets
+            </Link>
+            {project.repoUrl && (
+              <a className="btn btn-primary" href={project.repoUrl} target="_blank" rel="noreferrer">
+                Ouvrir le dépôt GitHub
+              </a>
+            )}
+          </div>
         </div>
 
         <PulseDivider />
 
         <div className="detail-grid">
           <article className="card">
-            <h2>Competences validees</h2>
+            <h2>Compétences validées</h2>
             <div className="project-tags">
               {project.skills.map((skill) => (
                 <span className="tag" key={skill}>

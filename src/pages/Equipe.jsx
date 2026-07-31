@@ -2,40 +2,37 @@ import { useEffect, useState } from 'react';
 import PulseDivider from '../components/PulseDivider.jsx';
 import { taskBlocks, teamMembers } from '../data/team.js';
 
-function formatNumber(value) {
-  return new Intl.NumberFormat('fr-FR').format(value ?? 0);
-}
+const FEATURED_REPOS = new Set([
+  'LOG3500_Devoir1_reproduire_site_web',
+  'LOG3500_Devoir2_E26'
+]);
 
-async function fetchGitHubProfile(username) {
-  const [profileResponse, reposResponse] = await Promise.all([
-    fetch(`https://api.github.com/users/${username}`),
-    fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=4`)
-  ]);
+async function fetchGitHubRepos(username) {
+  const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=20`);
 
-  if (!profileResponse.ok || !reposResponse.ok) {
+  if (!response.ok) {
     throw new Error('GitHub API unavailable');
   }
 
-  const profile = await profileResponse.json();
-  const repos = await reposResponse.json();
-  return { profile, repos: Array.isArray(repos) ? repos : [] };
+  const repos = await response.json();
+  return Array.isArray(repos) ? repos.filter((repo) => FEATURED_REPOS.has(repo.name)) : [];
 }
 
 export default function Equipe() {
-  const [githubData, setGithubData] = useState({});
+  const [reposByMember, setReposByMember] = useState({});
   const [status, setStatus] = useState('loading');
 
   useEffect(() => {
     let isMounted = true;
 
-    async function loadProfiles() {
+    async function loadRepos() {
       try {
         const entries = await Promise.all(
-          teamMembers.map(async (member) => [member.id, await fetchGitHubProfile(member.github)])
+          teamMembers.map(async (member) => [member.id, await fetchGitHubRepos(member.github)])
         );
 
         if (isMounted) {
-          setGithubData(Object.fromEntries(entries));
+          setReposByMember(Object.fromEntries(entries));
           setStatus('ready');
         }
       } catch (err) {
@@ -43,7 +40,7 @@ export default function Equipe() {
       }
     }
 
-    loadProfiles();
+    loadRepos();
 
     return () => {
       isMounted = false;
@@ -54,12 +51,12 @@ export default function Equipe() {
     <>
       <section className="page-section">
         <div className="container">
-          <p className="eyebrow">Equipe</p>
-          <h1>Presentation des membres</h1>
+          <p className="eyebrow">Équipe</p>
+          <h1>Présentation des membres</h1>
           <p className="hero-tagline">
-            Le portfolio est structure comme une vitrine collective. La page ci-dessous
-            presente le membre disponible, sa contribution technique et des donnees GitHub
-            chargees depuis une API externe.
+            Le portfolio est structuré comme une vitrine collective. La page ci-dessous
+            présente le membre disponible, sa contribution technique et des dépôts GitHub
+            pertinents chargés depuis une API externe.
           </p>
         </div>
       </section>
@@ -69,7 +66,7 @@ export default function Equipe() {
       <section className="page-section">
         <div className="container team-layout">
           {teamMembers.map((member) => {
-            const data = githubData[member.id];
+            const repos = reposByMember[member.id] || [];
 
             return (
               <article className="profile-card" key={member.id}>
@@ -84,47 +81,33 @@ export default function Equipe() {
 
                   {status === 'loading' && (
                     <p className="loading-indicator" role="status">
-                      Chargement des donnees GitHub...
+                      Chargement des dépôts GitHub...
                     </p>
                   )}
 
                   {status === 'error' && (
                     <p className="form-status error" role="alert">
-                      Impossible de charger GitHub pour le moment. Verifiez la connexion ou
+                      Impossible de charger GitHub pour le moment. Vérifiez la connexion ou
                       configurez VITE_GITHUB_USER dans Railway.
                     </p>
                   )}
 
-                  {status === 'ready' && data && (
-                    <>
-                      <div className="stats-grid" aria-label="Statistiques GitHub">
-                        <div>
-                          <span className="stat-value">
-                            {formatNumber(data.profile.public_repos)}
-                          </span>
-                          <span className="stat-label">Depots publics</span>
-                        </div>
-                        <div>
-                          <span className="stat-value">{formatNumber(data.profile.followers)}</span>
-                          <span className="stat-label">Abonnes</span>
-                        </div>
-                        <div>
-                          <span className="stat-value">
-                            {formatNumber(data.profile.public_gists)}
-                          </span>
-                          <span className="stat-label">Gists</span>
-                        </div>
-                      </div>
-
-                      <div className="repo-list">
-                        {data.repos.map((repo) => (
+                  {status === 'ready' && (
+                    <div className="repo-list" aria-label="Dépôts GitHub liés aux devoirs">
+                      {repos.length > 0 ? (
+                        repos.map((repo) => (
                           <a href={repo.html_url} key={repo.id} target="_blank" rel="noreferrer">
                             <strong>{repo.name}</strong>
-                            <span>{repo.description || 'Depot GitHub sans description.'}</span>
+                            <span>{repo.description || 'Dépôt GitHub lié au portfolio.'}</span>
                           </a>
-                        ))}
-                      </div>
-                    </>
+                        ))
+                      ) : (
+                        <p className="loading-indicator">
+                          Les dépôts du devoir 1 et du devoir 2 seront affichés ici dès que
+                          l'API GitHub les retourne.
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
               </article>
@@ -136,8 +119,8 @@ export default function Equipe() {
       <section className="page-section muted-section">
         <div className="container">
           <div className="section-head">
-            <p className="eyebrow">GitHub Projects</p>
-            <h2>Repartition technique</h2>
+            <p className="eyebrow">Répartition</p>
+            <h2>Responsabilités techniques</h2>
           </div>
           <div className="grid-cards">
             {taskBlocks.map((block) => (

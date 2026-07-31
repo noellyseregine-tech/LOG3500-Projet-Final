@@ -1,40 +1,40 @@
 export const teamMembers = [
   {
     id: 'lyse-regine-noel',
-    name: 'Lyse Regine Noel',
-    role: 'Developpeuse web - DUT-TIC',
+    name: 'Lyse Régine Noel',
+    role: 'Développeuse web - DUT-TIC',
     photo: '/Lyse_Regine_Noel.png',
     email: 'isteah.lrnoel@gmail.com',
-    github: import.meta.env.VITE_GITHUB_USER || 'octocat',
+    github: import.meta.env.VITE_GITHUB_USER || 'noellyseregine-tech',
     bio:
-      "Etudiante a l'ISTEAH, interessee par le developpement web, l'informatique appliquee et la creation de solutions numeriques utiles. Dans ce projet, elle couvre l'integration, les composants React, le serveur Express et la preparation du deploiement."
+      "Étudiante à l'ISTEAH, intéressée par le développement web, l'informatique appliquée et la création de solutions numériques utiles. Dans ce projet, elle couvre l'intégration, les composants React, le serveur Express et la préparation du déploiement."
   }
 ];
 
 export const taskBlocks = [
   {
-    title: 'Integration semantique et accessibilite',
-    owner: 'Lyse Regine Noel',
+    title: 'Intégration sémantique et accessibilité',
+    owner: 'Lyse Régine Noel',
     items: [
       'Structure HTML5 des pages et composants',
       'CSS responsive avec Flexbox et Grid',
       'Contrastes, labels, attributs ARIA et focus visible',
-      'Theme clair/sombre avec variables CSS'
+      'Thème clair/sombre avec variables CSS'
     ]
   },
   {
     title: 'Architecture client React',
-    owner: 'Lyse Regine Noel',
+    owner: 'Lyse Régine Noel',
     items: [
       'Initialisation Vite',
-      'Composants reutilisables',
+      'Composants réutilisables',
       'React Router v6 pour /, /equipe, /projets et /contact',
       'Validation dynamique du formulaire'
     ]
   },
   {
     title: 'Serveur, API et DevOps',
-    owner: 'Lyse Regine Noel',
+    owner: 'Lyse Régine Noel',
     items: [
       'Serveur Node.js/Express',
       'Route POST /api/contact',

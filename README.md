@@ -1,18 +1,18 @@
-# Portfolio professionnel collectif - Lyse Regine Noel
+# Portfolio professionnel collectif - Lyse Régine Noel
 
-Application web monopage realisee avec React, Vite, React Router v6 et un serveur
-Node.js/Express. Elle presente l'equipe, les competences, les devoirs 1 et 2, une
+Application web monopage réalisée avec React, Vite, React Router v6 et un serveur
+Node.js/Express. Elle présente l'équipe, les compétences, les devoirs 1 et 2, une
 galerie de projets filtrable, une API GitHub externe et un formulaire de contact
 asynchrone.
 
-## Fonctionnalites
+## Fonctionnalités
 
 - Navigation client sans rechargement : `/`, `/equipe`, `/projets`, `/projets/:id`, `/contact`.
-- Context API pour les preferences globales : theme clair/sombre et langue d'interface.
-- Composants React modulaires : Header, Footer, MainLayout, cartes, pages et details.
+- Context API pour les préférences globales : thème clair/sombre et langue d'interface.
+- Composants React modulaires : Header, Footer, MainLayout, cartes, pages et détails.
 - CSS pur responsive avec Flexbox, Grid, variables CSS et media queries.
-- Accessibilite : structure semantique, labels, `aria-invalid`, `aria-describedby`, focus visible.
-- API externe GitHub : chargement du profil et des depots publics.
+- Accessibilité : structure sémantique, labels, `aria-invalid`, `aria-describedby`, focus visible.
+- API externe GitHub : chargement des dépôts publics liés aux devoirs.
 - Serveur Express : fichiers statiques Vite + route `POST /api/contact`.
 - Persistance des messages dans `messages.json`.
 
@@ -22,13 +22,13 @@ asynchrone.
 npm install
 ```
 
-## Developpement
+## Développement
 
 ```bash
 npm run dev
 ```
 
-Ouvrir l'URL affichee par Vite, generalement `http://localhost:5173`.
+Ouvrir l'URL affichée par Vite, généralement `http://localhost:5173`.
 
 ## Build et lancement production local
 
@@ -42,15 +42,19 @@ port fourni par `process.env.PORT`.
 
 ## Configuration GitHub API
 
-Par defaut, la page equipe utilise le compte public `octocat` comme profil de
-demonstration. Pour utiliser le compte GitHub reel de Lyse, creer une variable
-d'environnement :
+Par défaut, la page équipe utilise le compte GitHub `noellyseregine-tech`.
+Pour utiliser un autre compte, créer une variable d'environnement :
 
 ```bash
 VITE_GITHUB_USER=votre-pseudo-github
 ```
 
 Sur Railway, ajouter cette variable dans l'onglet Variables du service.
+
+## Dépôts des devoirs
+
+- Devoir 1 : https://github.com/noellyseregine-tech/LOG3500_Devoir1_reproduire_site_web
+- Devoir 2 : https://github.com/noellyseregine-tech/LOG3500_Devoir2_E26
 
 ## Structure
 
@@ -72,22 +76,22 @@ portfolio/
     └── pages/
 ```
 
-## Deploiement Railway
+## Déploiement Railway
 
-1. Creer un depot GitHub public et pousser le projet.
-2. Connecter le depot dans Railway avec "Deploy from GitHub repo".
-3. Railway execute `npm run build`, puis `npm start`.
+1. Créer un dépôt GitHub public et pousser le projet.
+2. Connecter le dépôt dans Railway avec "Deploy from GitHub repo".
+3. Railway exécute `npm run build`, puis `npm start`.
 4. Le serveur lit automatiquement le port dynamique avec `process.env.PORT`.
-5. Chaque push sur `main` declenche un nouveau deploiement.
+5. Chaque push sur `main` déclenche un nouveau déploiement.
 
-## Verification
+## Vérification
 
-Commandes locales conseillees avant la remise :
+Commandes locales conseillées avant la remise :
 
 ```bash
 npm run build
 npm start
 ```
 
-Valider aussi les fichiers finaux avec les validateurs W3C demandes dans
-l'enonce : HTML Validator et CSS Validator.
+Valider aussi les fichiers finaux avec les validateurs W3C demandés dans
+l'énoncé : HTML Validator et CSS Validator.

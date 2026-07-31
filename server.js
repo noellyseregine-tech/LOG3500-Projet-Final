@@ -39,7 +39,7 @@ app.post('/api/contact', async (req, res) => {
   }
 
   if (!message || typeof message !== 'string' || message.trim().length < 10) {
-    return res.status(400).json({ erreur: 'Le message est trop court (10 caracteres min.).' });
+    return res.status(400).json({ erreur: 'Le message est trop court (10 caractères min.).' });
   }
 
   const nouveauMessage = {
@@ -54,9 +54,9 @@ app.post('/api/contact', async (req, res) => {
     const messages = await lireMessages();
     messages.push(nouveauMessage);
     await ecrireMessages(messages);
-    return res.status(201).json({ succes: true, message: 'Message enregistre.' });
+    return res.status(201).json({ succes: true, message: 'Message enregistré.' });
   } catch (err) {
-    console.error("Erreur d'ecriture des messages :", err);
+    console.error("Erreur d'écriture des messages :", err);
     return res.status(500).json({ erreur: "Erreur serveur lors de l'enregistrement." });
   }
 });
@@ -68,5 +68,5 @@ app.get('*', (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Serveur demarre sur le port ${PORT}`);
+  console.log(`Serveur démarré sur le port ${PORT}`);
 });

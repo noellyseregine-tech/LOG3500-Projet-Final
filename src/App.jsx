@@ -21,7 +21,7 @@ export default function App() {
             <section className="container page-section">
               <p className="eyebrow">404</p>
               <h1>Page introuvable</h1>
-              <p>La page demandee n'existe pas.</p>
+              <p>La page demandée n'existe pas.</p>
             </section>
           }
         />

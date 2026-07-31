@@ -14,16 +14,16 @@ export default function Projets() {
   return (
     <section className="page-section">
       <div className="container">
-        <p className="eyebrow">Realisations</p>
+        <p className="eyebrow">Réalisations</p>
         <h1>Galerie de projets</h1>
         <p className="hero-tagline">
-          Les devoirs 1 et 2 sont integres comme jalons techniques, puis prolonges par
+          Les devoirs 1 et 2 sont intégrés comme jalons techniques, puis prolongés par
           le portfolio React/Express du projet final.
         </p>
 
         <PulseDivider />
 
-        <div className="filter-bar" role="group" aria-label="Filtrer les projets par categorie">
+        <div className="filter-bar" role="group" aria-label="Filtrer les projets par catégorie">
           {projectCategories.map((category) => (
             <button
               type="button"
@@ -50,9 +50,16 @@ export default function Projets() {
                   </span>
                 ))}
               </div>
-              <Link className="text-link" to={`/projets/${project.id}`}>
-                Voir le detail
-              </Link>
+              <div className="project-actions">
+                <Link className="text-link" to={`/projets/${project.id}`}>
+                  Voir le détail
+                </Link>
+                {project.repoUrl && (
+                  <a className="text-link" href={project.repoUrl} target="_blank" rel="noreferrer">
+                    Dépôt GitHub
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

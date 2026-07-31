@@ -20,7 +20,7 @@ function validateFields(fields) {
   if (!fields.message.trim()) {
     errors.message = 'Le message est requis.';
   } else if (fields.message.trim().length < 10) {
-    errors.message = 'Le message doit contenir au moins 10 caracteres.';
+    errors.message = 'Le message doit contenir au moins 10 caractères.';
   }
 
   return errors;
@@ -84,8 +84,8 @@ export default function Contact() {
           <p className="eyebrow">Contact</p>
           <h1>Envoyer un message</h1>
           <p className="hero-tagline">
-            Le formulaire est valide cote client, transmis en JSON a Express, puis
-            enregistre dans le fichier local messages.json.
+            Le formulaire est validé côté client, transmis en JSON à Express, puis
+            enregistré dans le fichier local messages.json.
           </p>
         </div>
 
@@ -153,13 +153,13 @@ export default function Contact() {
 
           {status === 'success' && (
             <p className="form-status success" role="status">
-              Message envoye avec succes. Merci pour votre prise de contact.
+              Message envoyé avec succès. Merci pour votre prise de contact.
             </p>
           )}
 
           {status === 'error' && (
             <p className="form-status error" role="alert">
-              Connexion impossible ou erreur serveur. Veuillez reessayer dans un instant.
+              Connexion impossible ou erreur serveur. Veuillez réessayer dans un instant.
             </p>
           )}
         </form>
